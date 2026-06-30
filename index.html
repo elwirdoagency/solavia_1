@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solavia | صحة طبيعية، حياة متوازنة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --primary-light: #2d2d2d;
+            --accent: #c8a97e;
+            --accent-light: #e8d5b7;
+            --bg-cream: #faf8f5;
+            --bg-warm: #f5f0e8;
+            --text-main: #1a1a1a;
+            --text-soft: #5a5a5a;
+            --text-muted: #8a8a8a;
+            --white: #ffffff;
+            --success: #4a7c59;
+            --shadow-soft: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-medium: 0 8px 30px rgba(0,0,0,0.08);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Inter', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        /* Language-specific font handling */
+        body[dir="ltr"] {
+            font-family: 'Inter', 'Playfair Display', sans-serif;
+        }
+
+        body[dir="rtl"] {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow-soft);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-box::before {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            opacity: 0.6;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-soft);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--white);
+            padding: 0.4rem;
+            border-radius: 50px;
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .lang-btn {
+            padding: 0.4rem 0.9rem;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: var(--text-main);
+            background: var(--bg-warm);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--bg-cream) 0%, var(--bg-warm) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(200,169,126,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(74,124,89,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards 0.2s;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-content h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(200,169,126,0.3);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-soft);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards 0.4s;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards 0.6s;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            background: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .hero-visual {
+            position: relative;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: fadeLeft 1s ease forwards 0.8s;
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            background: var(--white);
+            padding: 2rem;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #e8d5b7 0%, #d4c4a8 50%, #c8a97e 100%);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image::before {
+            content: '✦';
+            font-size: 8rem;
+            color: rgba(255,255,255,0.3);
+            position: absolute;
+            top: 10%;
+            right: 10%;
+        }
+
+        .hero-image::after {
+            content: 'Synbio Gut';
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--white);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-medium);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        .floating-card-1 {
+            top: 10%;
+            left: -20px;
+            animation-delay: 0s;
+        }
+
+        .floating-card-2 {
+            bottom: 15%;
+            right: -20px;
+            animation-delay: 3s;
+        }
+
+        .floating-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(200,169,126,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Features / Benefits Section */
+        .benefits {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: rgba(200,169,126,0.15);
+            color: var(--accent);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .section-subtitle {
+            color: var(--text-soft);
+            font-size: 1.1rem;
+        }
+
+        .benefits-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--bg-cream);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .benefit-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .benefit-card p {
+            color: var(--text-soft);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Product Showcase */
+        .product-showcase {
+            padding: 6rem 2rem;
+            background: linear-gradient(to bottom, var(--bg-warm), var(--bg-cream));
+            position: relative;
+        }
+
+        .product-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .product-visual {
+            position: relative;
+        }
+
+        .product-image-wrapper {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 3rem;
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(200,169,126,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .product-placeholder {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+            gap: 1rem;
+        }
+
+        .product-placeholder .logo-box-large {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--accent);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .product-placeholder .logo-box-large::after {
+            content: 'S';
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .product-placeholder h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+        }
+
+        .product-placeholder span {
+            color: var(--accent-light);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .product-info h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .product-info > p {
+            color: var(--text-soft);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .ingredients-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .ingredients-list li::before {
+            content: '✦';
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        .product-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: rgba(74,124,89,0.1);
+            color: var(--success);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        /* Testimonials / Trust Section */
+        .trust {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .trust-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .trust-item h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .trust-item p {
+            color: var(--text-soft);
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: var(--primary);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(200,169,126,0.1) 0%, transparent 50%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .cta-content p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-light {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-light:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            color: var(--white);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-light);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo-text {
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--accent-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            padding-right: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Animations on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-container,
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .trust-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .lang-switcher {
+                position: fixed;
+                bottom: 1rem;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 100;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            }
+        }
+
+        /* LTR specific adjustments */
+        html[dir="ltr"] .footer-col ul li a:hover {
+            padding-right: 0;
+            padding-left: 5px;
+        }
+
+        html[dir="ltr"] .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        html[dir="ltr"] .section-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Smooth transitions for language switch */
+        .lang-fade {
+            animation: langFade 0.4s ease;
+        }
+
+        @keyframes langFade {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="#" class="logo">
+                <div class="logo-box"></div>
+                <span class="logo-text">Solavia</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#benefits" data-key="nav_benefits">الفوائد</a></li>
+                <li><a href="#product" data-key="nav_product">المنتجات</a></li>
+                <li><a href="#ingredients" data-key="nav_ingredients">المكونات</a></li>
+                <li><a href="#contact" data-key="nav_contact">تواصل معنا</a></li>
+            </ul>
+
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="switchLang('ar')" id="btn-ar">عربي</button>
+                <button class="lang-btn" onclick="switchLang('fr')" id="btn-fr">Fr</button>
+                <button class="lang-btn" onclick="switchLang('en')" id="btn-en">En</button>
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 data-key="hero_title">صحتك تبدأ من <span>داخلك</span></h1>
+                <p data-key="hero_subtitle">مكملات غذائية طبيعية 100%، مصممة لتحسين هضمك، طاقتك، ومزاجك. اكتشف قوة الطبيعة مع Solavia.</p>
+                <div class="hero-cta">
+                    <a href="#product" class="btn btn-primary" data-key="cta_discover">اكتشف منتجاتنا</a>
+                    <a href="#benefits" class="btn btn-secondary" data-key="cta_learn">تعرف على الفوائد</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-container">
+                    <div class="hero-image"></div>
+                    <div class="floating-card floating-card-1">
+                        <div class="floating-icon">🌿</div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.9rem;">100% طبيعي</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">مكونات عضوية</div>
+                        </div>
+                    </div>
+                    <div class="floating-card floating-card-2">
+                        <div class="floating-icon">⚡</div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.9rem;">طاقة يومية</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">بدون كافيين</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="section-header reveal">
+            <span class="section-tag" data-key="tag_benefits">فوائد حقيقية</span>
+            <h2 class="section-title" data-key="benefits_title">لماذا يختارك الجميع Solavia؟</h2>
+            <p class="section-subtitle" data-key="benefits_subtitle">مكملاتنا مصممة لدعم جسمك وعقلك بأفضل ما في الطبيعة</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">🌱</div>
+                <h3 data-key="benefit_1_title">صحة الجهاز الهضمي</h3>
+                <p data-key="benefit_1_desc">يساعد على الهضم بشكل طبيعي، ويزيد البكتيريا النافعة، ومفيد لمن يعانون من متلازمة القولون العصبي.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">😊</div>
+                <h3 data-key="benefit_2_title">مزاج متوازن</h3>
+                <p data-key="benefit_2_desc">يحسن المزاج وينظم الهرمونات، ويدعم الصحة النفسية بفضل مكوناته النباتية الفعالة.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">⚡</div>
+                <h3 data-key="benefit_3_title">طاقة طبيعية</h3>
+                <p data-key="benefit_3_desc">يعزز طاقة الجسم دون الحاجة إلى الكافيين. استيقظ منتعشاً ومفعماً بالحياة كل يوم.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">🌙</div>
+                <h3 data-key="benefit_4_title">نوم هادئ</h3>
+                <p data-key="benefit_4_desc">يساعد في إدارة الوزن ويحسن جودة النوم ليلة بعد ليلة.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">✨</div>
+                <h3 data-key="benefit_5_title">بشرة نضرة</h3>
+                <p data-key="benefit_5_desc">يساعد في التخلص من مشاكل البشرة مثل الإكزيما والتهيجات، لبشرة صحية ونقية.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">🧠</div>
+                <h3 data-key="benefit_6_title">وضوح ذهني</h3>
+                <p data-key="benefit_6_desc">يشعرك بوضوح بدني وذهني، ويزيد ثقتك بنفسك لمواجهة يومك بثقة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section class="product-showcase" id="product">
+        <div class="product-container">
+            <div class="product-visual reveal">
+                <div class="product-image-wrapper">
+                    <div class="product-placeholder">
+                        <div class="logo-box-large"></div>
+                        <h3>Solavia</h3>
+                        <span>Synbio Gut</span>
+                    </div>
+                </div>
+            </div>
+            <div class="product-info reveal">
+                <span class="product-badge" data-key="badge_best">⭐ المنتج الأكثر مبيعاً</span>
+                <h2 data-key="product_title">Synbio Gut</h2>
+                <p data-key="product_desc">تركيبة متقدمة تجمع بين أقوى المكونات الطبيعية لدعم صحة أمعائك وتوازنك العام. كل كبسولة تحمل قوة الطبيعة بتركيز علمي دقيق.</p>
+                
+                <ul class="ingredients-list" id="ingredients">
+                    <li data-key="ing_1">نبات القديس يوحنا (Hypericum)</li>
+                    <li data-key="ing_2">الأشواغاندا (Ashwagandha)</li>
+                    <li data-key="ing_3">المليسة (Lemon Balm)</li>
+                    <li data-key="ing_4">السيلليوم (Psyllium)</li>
+                    <li data-key="ing_5">زبدة الشيا (Shea Butter)</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" data-key="cta_order">اطلب الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coming Soon -->
+    <section class="benefits" style="background: var(--bg-warm);">
+        <div class="section-header reveal">
+            <span class="section-tag" data-key="tag_soon">قريباً</span>
+            <h2 class="section-title" data-key="soon_title">Wellness — رحلة العافية الشاملة</h2>
+            <p class="section-subtitle" data-key="soon_desc">مكمل جديد يدعم صحة الشعر، البشرة، والعظام. استعد لاكتشاف جمالك الداخلي.</p>
+        </div>
+        <div class="benefits-grid" style="max-width: 800px;">
+            <div class="benefit-card reveal" style="text-align: center;">
+                <div class="benefit-icon" style="margin: 0 auto 1.5rem;">💇</div>
+                <h3 data-key="soon_1">شعر قوي ولامع</h3>
+            </div>
+            <div class="benefit-card reveal" style="text-align: center;">
+                <div class="benefit-icon" style="margin: 0 auto 1.5rem;">🦴</div>
+                <h3 data-key="soon_2">عظام صحية</h3>
+            </div>
+            <div class="benefit-card reveal" style="text-align: center;">
+                <div class="benefit-icon" style="margin: 0 auto 1.5rem;">🌸</div>
+                <h3 data-key="soon_3">بشرة متوهجة</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Stats -->
+    <section class="trust">
+        <div class="trust-grid reveal">
+            <div class="trust-item">
+                <h3>100%</h3>
+                <p data-key="trust_natural">طبيعي وعضوي</p>
+            </div>
+            <div class="trust-item">
+                <h3>0</h3>
+                <p data-key="trust_caffeine">كافيين مضاف</p>
+            </div>
+            <div class="trust-item">
+                <h3>∞</h3>
+                <p data-key="trust_energy">طاقة حياتية</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="cta-content reveal">
+            <h2 data-key="cta_title">ابدأ رحلتك نحو صحة أفضل</h2>
+            <p data-key="cta_subtitle">انضم إلى عائلة Solavia واكتشف الفرق الذي يحدثه الطبيعي في حياتك.</p>
+            <div class="cta-buttons">
+                <a href="https://instagram.com" target="_blank" class="btn btn-light" data-key="cta_insta">تابعنا على Instagram</a>
+                <a href="mailto:belkaidf777@gmail.com" class="btn btn-outline-light" data-key="cta_email">راسلنا عبر البريد</a>
+            </div>
+            <div style="margin-top: 2rem; color: rgba(255,255,255,0.5); font-size: 0.9rem;">
+                <span data-key="phone_label">الهاتف:</span> <a href="tel:+213556992051" style="color: var(--accent); text-decoration: none;">(213) 556 99 20 51</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="logo-text">Solavia</span>
+                <p data-key="footer_desc">Solavia هي علامة تجارية جزائرية متخصصة في المكملات الغذائية الطبيعية. نؤمن بقوة الطبيعة في تحسين جودة الحياة.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram">📷</a>
+                    <a href="mailto:belkaidf777@gmail.com" aria-label="Email">✉️</a>
+                    <a href="tel:+213556992051" aria-label="Phone">📞</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 data-key="footer_links">روابط سريعة</h4>
+                <ul>
+                    <li><a href="#benefits" data-key="nav_benefits">الفوائد</a></li>
+                    <li><a href="#product" data-key="nav_product">المنتجات</a></li>
+                    <li><a href="#ingredients" data-key="nav_ingredients">المكونات</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-key="footer_products">منتجاتنا</h4>
+                <ul>
+                    <li><a href="#product">Synbio Gut</a></li>
+                    <li><a href="#" data-key="soon_title">Wellness (قريباً)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-key="footer_contact">تواصل معنا</h4>
+                <ul>
+                    <li><a href="mailto:belkaidf777@gmail.com">belkaidf777@gmail.com</a></li>
+                    <li><a href="tel:+213556992051">(213) 556 99 20 51</a></li>
+                    <li><a href="https://instagram.com" target="_blank">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Solavia. <span data-key="rights">جميع الحقوق محفوظة.</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Translations object
+        const translations = {
+            ar: {
+                nav_benefits: "الفوائد",
+                nav_product: "المنتجات",
+                nav_ingredients: "المكونات",
+                nav_contact: "تواصل معنا",
+                hero_title: "صحتك تبدأ من <span>داخلك</span>",
+                hero_subtitle: "مكملات غذائية طبيعية 100%، مصممة لتحسين هضمك، طاقتك، ومزاجك. اكتشف قوة الطبيعة مع Solavia.",
+                cta_discover: "اكتشف منتجاتنا",
+                cta_learn: "تعرف على الفوائد",
+                tag_benefits: "فوائد حقيقية",
+                benefits_title: "لماذا يختار الجميع Solavia؟",
+                benefits_subtitle: "مكملاتنا مصممة لدعم جسمك وعقلك بأفضل ما في الطبيعة",
+                benefit_1_title: "صحة الجهاز الهضمي",
+                benefit_1_desc: "يساعد على الهضم بشكل طبيعي، ويزيد البكتيريا النافعة، ومفيد لمن يعانون من متلازمة القولون العصبي.",
+                benefit_2_title: "مزاج متوازن",
+                benefit_2_desc: "يحسن المزاج وينظم الهرمونات، ويدعم الصحة النفسية بفضل مكوناته النباتية الفعالة.",
+                benefit_3_title: "طاقة طبيعية",
+                benefit_3_desc: "يعزز طاقة الجسم دون الحاجة إلى الكافيين. استيقظ منتعشاً ومفعماً بالحياة كل يوم.",
+                benefit_4_title: "نوم هادئ",
+                benefit_4_desc: "يساعد في إدارة الوزن ويحسن جودة النوم ليلة بعد ليلة.",
+                benefit_5_title: "بشرة نضرة",
+                benefit_5_desc: "يساعد في التخلص من مشاكل البشرة مثل الإكزيما والتهيجات، لبشرة صحية ونقية.",
+                benefit_6_title: "وضوح ذهني",
+                benefit_6_desc: "يشعرك بوضوح بدني وذهني، ويزيد ثقتك بنفسك لمواجهة يومك بثقة.",
+                badge_best: "⭐ المنتج الأكثر مبيعاً",
+                product_title: "Synbio Gut",
+                product_desc: "تركيبة متقدمة تجمع بين أقوى المكونات الطبيعية لدعم صحة أمعائك وتوازنك العام. كل كبسولة تحمل قوة الطبيعة بتركيز علمي دقيق.",
+                ing_1: "نبات القديس يوحنا (Hypericum)",
+                ing_2: "الأشواغاندا (Ashwagandha)",
+                ing_3: "المليسة (Lemon Balm)",
+                ing_4: "السيلليوم (Psyllium)",
+                ing_5: "زبدة الشيا (Shea Butter)",
+                cta_order: "اطلب الآن",
+                tag_soon: "قريباً",
+                soon_title: "Wellness — رحلة العافية الشاملة",
+                soon_desc: "مكمل جديد يدعم صحة الشعر، البشرة، والعظام. استعد لاكتشاف جمالك الداخلي.",
+                soon_1: "شعر قوي ولامع",
+                soon_2: "عظام صحية",
+                soon_3: "بشرة متوهجة",
+                trust_natural: "طبيعي وعضوي",
+                trust_caffeine: "كافيين مضاف",
+                trust_energy: "طاقة حياتية",
+                cta_title: "ابدأ رحلتك نحو صحة أفضل",
+                cta_subtitle: "انضم إلى عائلة Solavia واكتشف الفرق الذي يحدثه الطبيعي في حياتك.",
+                cta_insta: "تابعنا على Instagram",
+                cta_email: "راسلنا عبر البريد",
+                phone_label: "الهاتف:",
+                footer_desc: "Solavia هي علامة تجارية جزائرية متخصصة في المكملات الغذائية الطبيعية. نؤمن بقوة الطبيعة في تحسين جودة الحياة.",
+                footer_links: "روابط سريعة",
+                footer_products: "منتجاتنا",
+                footer_contact: "تواصل معنا",
+                rights: "جميع الحقوق محفوظة."
+            },
+            fr: {
+                nav_benefits: "Bienfaits",
+                nav_product: "Produits",
+                nav_ingredients: "Ingrédients",
+                nav_contact: "Contact",
+                hero_title: "Votre santé commence <span>en vous</span>",
+                hero_subtitle: "Des compléments alimentaires 100% naturels, conçus pour améliorer votre digestion, votre énergie et votre humeur. Découvrez la puissance de la nature avec Solavia.",
+                cta_discover: "Découvrir nos produits",
+                cta_learn: "En savoir plus",
+                tag_benefits: "Bienfaits réels",
+                benefits_title: "Pourquoi choisir Solavia ?",
+                benefits_subtitle: "Nos compléments sont conçus pour soutenir votre corps et votre esprit avec le meilleur de la nature",
+                benefit_1_title: "Santé digestive",
+                benefit_1_desc: "Aide à la digestion naturelle, augmente les bonnes bactéries et est bénéfique pour les personnes souffrant du syndrome du côlon irritable.",
+                benefit_2_title: "Humeur équilibrée",
+                benefit_2_desc: "Améliore l'humeur et régule les hormones, soutient la santé mentale grâce à ses ingrédients végétaux actifs.",
+                benefit_3_title: "Énergie naturelle",
+                benefit_3_desc: "Améliore l'énergie corporelle sans caféine. Réveillez-vous frais et plein de vie chaque jour.",
+                benefit_4_title: "Sommeil paisible",
+                benefit_4_desc: "Aide à la gestion du poids et améliore la qualité du sommeil nuit après nuit.",
+                benefit_5_title: "Peau éclatante",
+                benefit_5_desc: "Aide à éliminer les problèmes de peau tels que l'eczéma et les irritations, pour une peau saine et pure.",
+                benefit_6_title: "Clarté mentale",
+                benefit_6_desc: "Procure une clarté physique et mentale, renforce la confiance en soi pour affronter la journée.",
+                badge_best: "⭐ Meilleure vente",
+                product_title: "Synbio Gut",
+                product_desc: "Une formule avancée qui combine les ingrédients naturels les plus puissants pour soutenir la santé intestinale et l'équilibre général. Chaque capsule contient la puissance de la nature avec une concentration scientifique précise.",
+                ing_1: "Millepertuis (Hypericum)",
+                ing_2: "Ashwagandha",
+                ing_3: "Mélisse (Lemon Balm)",
+                ing_4: "Psyllium",
+                ing_5: "Beurre de karité (Shea Butter)",
+                cta_order: "Commander maintenant",
+                tag_soon: "Bientôt",
+                soon_title: "Wellness — Voyage vers le bien-être complet",
+                soon_desc: "Un nouveau complément pour la santé des cheveux, de la peau et des os. Préparez-vous à découvrir votre beauté intérieure.",
+                soon_1: "Cheveux forts et brillants",
+                soon_2: "Os solides",
+                soon_3: "Peau radieuse",
+                trust_natural: "Naturel et bio",
+                trust_caffeine: "Caféine ajoutée",
+                trust_energy: "Énergie vitale",
+                cta_title: "Commencez votre voyage vers une meilleure santé",
+                cta_subtitle: "Rejoignez la famille Solavia et découvrez la différence que le naturel fait dans votre vie.",
+                cta_insta: "Suivez-nous sur Instagram",
+                cta_email: "Contactez-nous par email",
+                phone_label: "Téléphone :",
+                footer_desc: "Solavia est une marque algérienne spécialisée dans les compléments alimentaires naturels. Nous croyons au pouvoir de la nature pour améliorer la qualité de vie.",
+                footer_links: "Liens rapides",
+                footer_products: "Nos produits",
+                footer_contact: "Contactez-nous",
+                rights: "Tous droits réservés."
+            },
+            en: {
+                nav_benefits: "Benefits",
+                nav_product: "Products",
+                nav_ingredients: "Ingredients",
+                nav_contact: "Contact",
+                hero_title: "Your health starts <span>within</span>",
+                hero_subtitle: "100% natural dietary supplements designed to improve your digestion, energy, and mood. Discover the power of nature with Solavia.",
+                cta_discover: "Discover our products",
+                cta_learn: "Learn the benefits",
+                tag_benefits: "Real benefits",
+                benefits_title: "Why choose Solavia?",
+                benefits_subtitle: "Our supplements are designed to support your body and mind with the best of nature",
+                benefit_1_title: "Digestive Health",
+                benefit_1_desc: "Helps with natural digestion, increases good bacteria, and is beneficial for people suffering from irritable bowel syndrome.",
+                benefit_2_title: "Balanced Mood",
+                benefit_2_desc: "Improves mood and regulates hormones, supports mental health thanks to its effective plant-based ingredients.",
+                benefit_3_title: "Natural Energy",
+                benefit_3_desc: "Boosts body energy without caffeine. Wake up fresh and full of life every day.",
+                benefit_4_title: "Peaceful Sleep",
+                benefit_4_desc: "Helps with weight management and improves sleep quality night after night.",
+                benefit_5_title: "Glowing Skin",
+                benefit_5_desc: "Helps eliminate skin problems such as eczema and irritations, for healthy and pure skin.",
+                benefit_6_title: "Mental Clarity",
+                benefit_6_desc: "Provides physical and mental clarity, boosts self-confidence to face your day.",
+                badge_best: "⭐ Best Seller",
+                product_title: "Synbio Gut",
+                product_desc: "An advanced formula combining the most powerful natural ingredients to support gut health and overall balance. Each capsule carries the power of nature with precise scientific concentration.",
+                ing_1: "St. John's Wort (Hypericum)",
+                ing_2: "Ashwagandha",
+                ing_3: "Lemon Balm",
+                ing_4: "Psyllium",
+                ing_5: "Shea Butter",
+                cta_order: "Order Now",
+                tag_soon: "Coming Soon",
+                soon_title: "Wellness — Journey to Complete Wellbeing",
+                soon_desc: "A new supplement supporting hair, skin, and bone health. Get ready to discover your inner beauty.",
+                soon_1: "Strong, shiny hair",
+                soon_2: "Healthy bones",
+                soon_3: "Radiant skin",
+                trust_natural: "Natural & Organic",
+                trust_caffeine: "Caffeine added",
+                trust_energy: "Life energy",
+                cta_title: "Start your journey to better health",
+                cta_subtitle: "Join the Solavia family and discover the difference natural makes in your life.",
+                cta_insta: "Follow us on Instagram",
+                cta_email: "Email us",
+                phone_label: "Phone:",
+                footer_desc: "Solavia is an Algerian brand specializing in natural dietary supplements. We believe in the power of nature to improve quality of life.",
+                footer_links: "Quick Links",
+                footer_products: "Our Products",
+                footer_contact: "Contact Us",
+                rights: "All rights reserved."
+            }
+        };
+
+        // Language switcher function
+        function switchLang(lang) {
+            const html = document.documentElement;
+            const body = document.body;
+            
+            // Update buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`btn-${lang}`).classList.add('active');
+            
+            // Update direction
+            if (lang === 'ar') {
+                html.setAttribute('dir', 'rtl');
+                html.setAttribute('lang', 'ar');
+                body.setAttribute('dir', 'rtl');
+            } else {
+                html.setAttribute('dir', 'ltr');
+                html.setAttribute('lang', lang);
+                body.setAttribute('dir', 'ltr');
+            }
+            
+            // Update all text content with animation
+            const elements = document.querySelectorAll('[data-key]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    el.classList.add('lang-fade');
+                    setTimeout(() => {
+                        el.innerHTML = translations[lang][key];
+                        el.classList.remove('lang-fade');
+                    }, 200);
+                }
+            });
+            
+            // Update nav order for RTL/LTR
+            const navLinks = document.querySelector('.nav-links');
+            if (lang === 'ar') {
+                navLinks.style.flexDirection = 'row';
+            } else {
+                navLinks.style.flexDirection = 'row-reverse';
+            }
+            
+            // Save preference
+            localStorage.setItem('solavia-lang', lang);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('solavia-lang') || 'ar';
+            switchLang(savedLang);
+            
+            // Header scroll effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Scroll reveal animations
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                reveals.forEach(el => {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = el.getBoundingClientRect().top;
+                    const revealPoint = 150;
+                    
+                    if (elementTop < windowHeight - revealPoint) {
+                        el.classList.add('active');
+                    }
+                });
+            };
+            
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Initial check
+            
+            // Smooth scroll for nav links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
